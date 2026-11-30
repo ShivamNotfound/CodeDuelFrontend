@@ -2,9 +2,11 @@ import CodeEditor from "./CodeEditor";
 import "./CodeEditor.css";
 import React, {useRef, useState} from 'react'
 
-function RightPanel()
+function RightPanel(props)
 {
-    const [height, setHeight] = useState(480);
+    const [height, setHeight] = useState(100);
+    const btnRef = useRef(null);
+
     function evaluateCode(code)
     {
         // Code to the backend for evaluation
@@ -21,6 +23,7 @@ function RightPanel()
         }                         // Success result object from backend
         if(temp_result.result === "Failed")
         {
+            btnRef.current.style.display = "block";
             resultRef.current.style.display = "block";
             resultRef.current.innerHTML = ` <div id="failed_header">
                                              Code Failed
@@ -41,7 +44,11 @@ function RightPanel()
                                                 </div>
                                            </div>
                                            `;
-            setHeight(280);
+            setHeight(60);
+        }
+        else
+        {
+            props.scoreCard.current.style.display = "block";
         }
     }
 
@@ -52,7 +59,8 @@ function RightPanel()
 
     const editorRef = useRef("");
     const resultRef = useRef(null);
-   
+    
+
 
     return (
         <div id="right_panel_container">
@@ -64,7 +72,11 @@ function RightPanel()
                     Kill
                 </button>
             </div>
-            <CodeEditor editorRef = {editorRef} resultRef = {resultRef} height = {height} setHeight = {setHeight}>
+            <CodeEditor editorRef = {editorRef} 
+                        resultRef = {resultRef} 
+                        height = {height} 
+                        setHeight = {setHeight} 
+                        btnRef = {btnRef}>
             </CodeEditor>
             
         </div>

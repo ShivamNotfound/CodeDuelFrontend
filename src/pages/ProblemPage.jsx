@@ -14,11 +14,22 @@ function ProblemPage()
         setLeft(newLeftWidth);
     }
 
+    const scoreCard = useRef(null);;
     return (
-        <div id="problem_page_container" ref={container}>
-            <ProblemDescription left_width = {left_width} resizeWindow = {resizeWindow}></ProblemDescription>
-            <RightPanel></RightPanel>
-        </div>
+        <>
+            <div id="Score_bg" ref={scoreCard}>
+                <div id="Score_card">
+                    Success
+                </div>
+            </div>
+            <div id="problem_page_container" ref={container}>
+                <ProblemDescription left_width = {left_width} 
+                                    resizeWindow = {resizeWindow}>
+                </ProblemDescription>
+                <RightPanel scoreCard={scoreCard}>
+                </RightPanel>
+            </div>
+        </>
     )
 }
 
