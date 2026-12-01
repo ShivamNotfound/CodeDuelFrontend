@@ -53,8 +53,27 @@ function CodeEditor(props)
                 >
             ..
         </button>
-        <div id="if_code_failed" ref = {props.resultRef} style={{display: "none", height: `${100 - props.height}%`}}>
+        {props.failed_result && (
+        <div id="if_code_failed" style={{height: `${100 - props.height}%`}}>
+            <div id="failed_header">
+                Code Failed
+            </div>
+            <div id="test_case_result">
+                {props.failed_result.test_cases_passed} / {props.failed_result.total_test_cases} test cases.
+            </div>
+            <div id="failed_test_case">
+                <div>
+                    Input: <span>{props.failed_result.failed_test_case.input}</span>
+                </div>
+                <div>
+                    Output: <span>{props.failed_result.failed_test_case.output}</span>
+                </div>
+                <div>
+                    Expected Output: <span>{props.failed_result.failed_test_case.expected_output}</span>
+                </div>
+            </div>
         </div>
+        )}
         
         </div>
         
