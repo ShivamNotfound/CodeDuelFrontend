@@ -102,3 +102,48 @@
     background-color: rgba(0, 0, 0, 0.619);
     z-index: 99;
 }
+
+
+#failed_header
+{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+
+#if_code_failed
+{
+    overflow: auto;
+    width: 100%;
+}
+
+#test_case_result
+{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#failed_test_case
+{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 23px;
+    margin-left: 20px;
+}
+
+#failed_test_case div
+{
+    margin-bottom: 20px;
+    background-color: rgb(95, 95, 95);
+    padding: 10px;
+    border-radius: 7px;
+    margin-right: 20%;
+}
+
+#failed_test_case span
+{
+    font-weight: bold;
+    margin-left: 20px;
+}

@@ -29,18 +29,17 @@ function RightPanel(props)
                                              Code Failed
                                            </div>
                                             <div id="test_case_result">
-                                             Code failed on ${temp_result.test_cases_passed} out of ${temp_result.total_test_cases} test cases.
+                                             ${temp_result.test_cases_passed} / ${temp_result.total_test_cases} test cases.
                                            </div>
                                            <div id="failed_test_case">
-                                                Failed Test Case:
                                                 <div>
-                                                    Input: ${temp_result.failed_test_case.input}
+                                                    Input: <span>${temp_result.failed_test_case.input}</span>
                                                 </div>
                                                 <div>
-                                                    Expected Output: ${temp_result.failed_test_case.expected_output}
+                                                    Expected Output: <span>${temp_result.failed_test_case.expected_output}</span>
                                                 </div>
                                                 <div>
-                                                    Actual Output: ${temp_result.failed_test_case.actual_output}
+                                                    Actual Output: <span>${temp_result.failed_test_case.actual_output}</span>
                                                 </div>
                                            </div>
                                            `;

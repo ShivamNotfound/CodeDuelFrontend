@@ -1,8 +1,8 @@
-function ListTestCases()
+import './ListTestCases.css'
+
+function ListTestCases(props)
 {
-    const test_cases = [{input : "[1,2,3]", output : "3"},
-                  {input : "[1,2,4,5,3]", output : "5"},
-                 ]
+    const test_cases = props.testCases
 
     const case_items = test_cases.map((item, index)=>(
         <div key={index} className = "test_case">
@@ -10,10 +10,10 @@ function ListTestCases()
                 Example {index+1}
             </div>
             <div className = "inputs">
-                Input : {item.input}
+                Input : <span>{item.input}</span>
             </div>
             <div className = "outputs">
-                Output : {item.output}
+                Output : <span>{item.output}</span>
             </div>
         </div>
     ))

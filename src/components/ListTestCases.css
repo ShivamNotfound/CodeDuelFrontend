@@ -1,0 +1,21 @@
+.test_case{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#test_case_list{
+    margin-top: 26px;
+}
+
+.inputs{
+    margin-top: 10px;
+}
+
+.test_case span{
+    font-weight: bold;
+}
+
+.inputs, .outputs{
+    margin-left: 15px;
+}
