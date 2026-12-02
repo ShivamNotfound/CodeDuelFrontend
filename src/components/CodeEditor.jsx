@@ -4,12 +4,11 @@ import React, {useState, useEffect, useRef} from 'react'
 
 function CodeEditor(props)
 {
-    const [language, setLanguage] = useState("python");
     const [editorRect, setEditorRect] = useState(null);
 
     function changeLanguage(event)
     {
-        setLanguage(() => event.target.value);
+        props.setLanguage(() => event.target.value);
     }
     function updateCode(value)
     {
@@ -28,7 +27,7 @@ function CodeEditor(props)
             <option value='c'>C</option> */}
         </select>
         <Editor 
-            language={language}
+            language={props.language}
             theme = "dark"
             defaultValue='#Write your code here'
             height={`${props.height}%`}
